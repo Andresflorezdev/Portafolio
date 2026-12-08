@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[id="inicio"],
+[id="proyectos"],
+[id="stack"],
+[id="sobre-mi"],
+[id="contacto"] {
+  scroll-margin-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background: #0F0E17;
+}
+
+.site-navigation-spacer {
+  margin-left: calc(50% - 50vw);
+}
+
+dialog.cv-action-dialog::backdrop {
+  background: rgb(5 6 9 / 76%);
+  backdrop-filter: blur(4px);
+}
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(226 232 240 / 60%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    opacity 160ms ease,
+    transform 100ms ease-out;
+  will-change: transform;
+}
+
+.signature-logo {
+  mix-blend-mode: screen;
+}
+
+.hero-tagline {
+  width: fit-content;
+  margin-inline: auto;
+  color: #5A45C7;
+  text-shadow:
+    0 0 7px rgb(90 69 199 / 70%),
+    0 0 12px rgb(90 69 199 / 50%);
+  animation: hero-tagline-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hero-tagline-glow {
+  to {
+    text-shadow:
+      0 0 9px rgb(90 69 199 / 85%),
+      0 0 17px rgb(90 69 199 / 60%);
+  }
+}
+
+.analytics-mark rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: analytics-bars-motion 900ms ease-in-out infinite alternate;
+}
+
+.analytics-mark rect:nth-child(2) {
+  animation-delay: -180ms;
+}
+
+.analytics-mark rect:nth-child(3) {
+  animation-delay: -360ms;
+}
+
+.analytics-mark rect:nth-child(4) {
+  animation-delay: -540ms;
+}
+
+.analytics-mark rect:nth-child(5) {
+  animation-delay: -720ms;
+}
+
+@keyframes analytics-bars-motion {
+  from {
+    transform: scaleY(0.55);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.technology-carousel {
+  margin-top: 3rem;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  border-block: 2px solid #050609;
+  background: #151F2F;
+}
+
+.technology-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.technology-carousel__viewport::before,
+.technology-carousel__viewport::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 2.5rem;
+  content: "";
+  pointer-events: none;
+}
+
+.technology-carousel__viewport::before {
+  left: 0;
+  background: linear-gradient(to right, #151F2F, transparent);
+}
+
+.technology-carousel__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, #151F2F, transparent);
+}
+
+.technology-carousel__viewport:focus-visible {
+  outline: 2px solid #75B6FE;
+  outline-offset: -4px;
+}
+
+.technology-carousel__viewport:hover .technology-carousel__track,
+.technology-carousel__viewport:focus-visible .technology-carousel__track {
+  animation-play-state: paused;
+}
+
+.technology-carousel__track {
+  display: flex;
+  width: max-content;
+  animation: technology-carousel-scroll 48s linear infinite;
+}
+
+.technology-carousel__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 1.25rem 2rem;
+  list-style: none;
+}
+
+.technology-carousel__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f8fafc;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.technology-carousel__icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: contain;
+}
+
+.technology-carousel__icon--inverted {
+  filter: invert(1);
+}
+
+@keyframes technology-carousel-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-follower {
+    display: none;
+  }
+
+  .analytics-mark rect {
+    animation: none;
+  }
+
+  .hero-tagline {
+    animation: none;
+  }
+
+  .technology-carousel__viewport {
+    overflow-x: auto;
+  }
+
+  .technology-carousel__track {
+    animation: none;
+  }
+
+  .technology-carousel__group--duplicate {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-follower {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-tagline {
+    margin-inline: 0;
+  }
 }
