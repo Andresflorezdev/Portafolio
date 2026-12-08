@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Andrés Felipe Flórez
 
-## Getting Started
+Portafolio personal de desarrollo de software. Presenta mi perfil, experiencia, formación, tecnologías y proyectos, junto con enlaces para contactarme y consultar mi CV.
 
-First, run the development server:
+## Despliegue
+
+URL del portafolio: _Agregar aquí el enlace del despliegue._
+
+## Contenido
+
+- Presentación y perfil profesional.
+- Trayectoria y formación.
+- Tecnologías que utilizo.
+- Proyectos con sus detalles e imágenes.
+- Sección de contacto y enlaces profesionales.
+- Opciones para descargar el CV o consultarlo en Google Drive.
+
+## Tecnologías
+
+- Next.js con App Router
+- React
+- TypeScript
+- Tailwind CSS
+
+## Requisitos
+
+- Node.js
+- pnpm
+
+El proyecto especifica pnpm como gestor de paquetes. Si no está instalado, puedes habilitarlo con Corepack.
+
+## Desarrollo local
+
+Instala las dependencias:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Inicia el servidor de desarrollo:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abre [http://localhost:3000](http://localhost:3000) en el navegador.
 
-## Learn More
+## Comandos disponibles
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+pnpm lint
+pnpm build
+pnpm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `pnpm dev`: inicia el servidor de desarrollo.
+- `pnpm lint`: ejecuta ESLint.
+- `pnpm build`: genera la versión de producción.
+- `pnpm start`: inicia la aplicación compilada.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura del proyecto
 
-## Deploy on Vercel
+Se muestran los archivos del proyecto versionados en el repositorio. Se omiten `node_modules/` y `.next/` porque contienen dependencias y archivos generados.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+.
+├── .gitignore
+├── AGENTS.md
+├── README.md
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── tsconfig.json
+├── public/
+│   ├── Andres_Felipe_Florez_Paternina_CV.pdf
+│   └── images/
+│       ├── foto-perfil.png
+│       ├── proyectos/
+│       │   ├── raton-de-biblioteca.png
+│       │   ├── raton-de-biblioteca-1.png
+│       │   ├── rifas-1.png
+│       │   └── rifas-2.png
+│       └── tecnologias/
+│           ├── css.svg
+│           ├── docker.svg
+│           ├── git.svg
+│           ├── github.png
+│           ├── html.svg
+│           ├── intellij.svg
+│           ├── java.svg
+│           ├── js.svg
+│           ├── linux.svg
+│           ├── mongo.svg
+│           ├── mysql.svg
+│           ├── nestJS.svg
+│           ├── nextJS.png
+│           ├── nodejs.svg
+│           ├── postgresql.svg
+│           ├── postman.png
+│           ├── python.svg
+│           ├── react.svg
+│           ├── sprintboot.png
+│           ├── supabase.svg
+│           ├── taiwind.svg
+│           ├── ts.svg
+│           ├── ubuntu.svg
+│           └── vscode.svg
+├── src/
+│   ├── app/
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── ContactSection.tsx
+│   │   ├── CursorFollower.tsx
+│   │   ├── CvActionButton.tsx
+│   │   ├── DownloadIcon.tsx
+│   │   ├── JourneySection.tsx
+│   │   ├── ProjectImageCarousel.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── SiteFooter.tsx
+│   │   ├── SiteNavigation.tsx
+│   │   └── TechnologyCarousel.tsx
+│   └── data/
+│       └── portfolio.ts
+```
