@@ -64,7 +64,7 @@ export const profile = {
   brand: "afe.dev",
   tagline: "Pensar, construir, probar y mejorar",
   headline: "Transformo necesidades en software claro, ordenado y de calidad.",
-  role: "Desarrollador Full Stack con enfoque en Backend y Automatizaciones.",
+  role: "Desarrollador Full Stack · Backend · Automatización",
   introduction:
     "Construyo aplicaciones web y APIs REST, integrando bases de datos y buenas prácticas de desarrollo. Cuento con conocimientos en QA para crear soluciones funcionales, confiables y de calidad.",
   biography: [
