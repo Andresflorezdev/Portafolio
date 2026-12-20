@@ -1,5 +1,5 @@
 import { CvActionButton } from "@/components/CvActionButton";
-import { contactInfo, sectionIds, socialLinks } from "@/data/portfolio";
+import type { PortfolioLocaleContent } from "@/data/portfolio";
 
 const contactButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#4935A8] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:scale-105 hover:brightness-105 hover:bg-[#5845AA] hover:shadow-[0_6px_16px_rgba(90,69,199,0.28),0_0_8px_rgba(90,69,199,0.16)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE]";
@@ -38,14 +38,16 @@ function LinkedInIcon() {
   );
 }
 
-export function ContactSection() {
+export function ContactSection({ content }: { content: PortfolioLocaleContent }) {
+  const { contactInfo, copy, sectionIds, socialLinks } = content;
+
   return (
     <section
       aria-labelledby="contact-title"
       className="mt-10"
       id={sectionIds.contact}
     >
-      <div className="flex min-h-90 flex-col items-center justify-between rounded-4xl bg-[#151F2F] px-6 py-10 text-center sm:min-h-97.5 sm:px-12">
+      <div className="contact-card flex min-h-90 flex-col items-center justify-between rounded-4xl bg-[#151F2F] px-6 py-10 text-center sm:min-h-97.5 sm:px-12">
         <div className="flex flex-col items-center">
           <svg
             aria-hidden="true"
@@ -74,7 +76,7 @@ export function ContactSection() {
               href={`mailto:${contactInfo.email}`}
             >
               <MailIcon />
-              Escríbeme
+              {copy.contact.writeMe}
             </a>
             <a
               className={contactButtonClass}
@@ -97,7 +99,8 @@ export function ContactSection() {
             <CvActionButton
               className={contactButtonClass}
               cv={contactInfo.cv}
-              label="Descargar CV"
+              copy={copy.cvDialog}
+              label={copy.downloadCv}
             />
           </div>
         </div>

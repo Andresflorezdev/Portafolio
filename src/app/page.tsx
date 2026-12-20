@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useSyncExternalStore } from "react";
 import { TechnologyCarousel } from "@/components/TechnologyCarousel";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { JourneySection } from "@/components/JourneySection";
@@ -7,13 +10,57 @@ import { SiteNavigation } from "@/components/SiteNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CvActionButton } from "@/components/CvActionButton";
 import {
-  contactInfo,
-  highlights,
-  profile,
-  sectionIds,
-  socialLinks,
-  siteNavigation,
+  portfolioContent,
+  type PortfolioLocale,
+  type PortfolioLocaleContent,
 } from "@/data/portfolio";
+
+type Theme = "dark" | "light";
+
+const localeListeners = new Set<() => void>();
+const themeListeners = new Set<() => void>();
+
+function getLocaleSnapshot(): PortfolioLocale {
+  return window.localStorage.getItem("portfolio-locale") === "es" ? "es" : "en";
+}
+
+function getLocaleServerSnapshot(): PortfolioLocale {
+  return "en";
+}
+
+function subscribeToLocale(listener: () => void) {
+  localeListeners.add(listener);
+  return () => {
+    localeListeners.delete(listener);
+  };
+}
+
+function setLocalePreference(locale: PortfolioLocale) {
+  window.localStorage.setItem("portfolio-locale", locale);
+  localeListeners.forEach((listener) => listener());
+}
+
+function getThemeSnapshot(): Theme {
+  return window.localStorage.getItem("portfolio-theme") === "light"
+    ? "light"
+    : "dark";
+}
+
+function getThemeServerSnapshot(): Theme {
+  return "dark";
+}
+
+function subscribeToTheme(listener: () => void) {
+  themeListeners.add(listener);
+  return () => {
+    themeListeners.delete(listener);
+  };
+}
+
+function setThemePreference(theme: Theme) {
+  window.localStorage.setItem("portfolio-theme", theme);
+  themeListeners.forEach((listener) => listener());
+}
 
 const highlightColorClasses = {
   white: "text-white",
@@ -53,71 +100,192 @@ function LinkedInIcon() {
   );
 }
 
-export default function Home() {
+function PreferenceControls({
+  locale,
+  theme,
+  onLocaleChange,
+  onThemeChange,
+  copy,
+}: {
+  locale: PortfolioLocale;
+  theme: Theme;
+  onLocaleChange: (locale: PortfolioLocale) => void;
+  onThemeChange: (theme: Theme) => void;
+  copy: PortfolioLocaleContent["copy"]["preferences"];
+}) {
   return (
-    <main className="min-h-screen bg-[#0F0E17] px-4 text-white sm:px-8">
+    <div className="flex flex-wrap items-center justify-end gap-3">
+      <div
+        aria-label={copy.languageLabel}
+        className="preference-control-group"
+        role="group"
+      >
+        <button
+          aria-label={copy.selectSpanish}
+          aria-pressed={locale === "es"}
+          className="preference-control-button"
+          onClick={() => onLocaleChange("es")}
+          type="button"
+        >
+          ES
+        </button>
+        <button
+          aria-label={copy.selectEnglish}
+          aria-pressed={locale === "en"}
+          className="preference-control-button"
+          onClick={() => onLocaleChange("en")}
+          type="button"
+        >
+          EN
+        </button>
+      </div>
+      <div
+        aria-label={copy.themeLabel}
+        className="preference-control-group"
+        role="group"
+      >
+        <button
+          aria-label={copy.light}
+          aria-pressed={theme === "light"}
+          className="preference-control-button"
+          onClick={() => onThemeChange("light")}
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          {copy.light}
+        </button>
+        <button
+          aria-label={copy.dark}
+          aria-pressed={theme === "dark"}
+          className="preference-control-button"
+          onClick={() => onThemeChange("dark")}
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+          </svg>
+          {copy.dark}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const locale = useSyncExternalStore(
+    subscribeToLocale,
+    getLocaleSnapshot,
+    getLocaleServerSnapshot,
+  );
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
+  const content = portfolioContent[locale];
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dataset.theme = theme;
+    document.title = content.profile.siteTitle;
+  }, [content.profile.siteTitle, locale, theme]);
+
+  return (
+    <main className="min-h-screen px-4 text-white sm:px-8">
       <div className="mx-auto flex min-h-screen w-full max-w-225 flex-col">
-        <SiteNavigation
-          brand={profile.brand}
-          cv={contactInfo.cv}
-          homeHref={siteNavigation.home}
-          navigation={siteNavigation.header}
-        />
+        <SiteNavigation content={content} />
 
         <section
           aria-labelledby="intro-title"
-          className="grid flex-1 items-center gap-9 py-12 md:grid-cols-[minmax(0,1fr)_288px] md:gap-8 md:py-14"
-          id={sectionIds.home}
+          className="grid flex-1 items-center gap-9 py-8 md:grid-cols-[minmax(0,1fr)_288px] md:gap-8 md:py-10"
+          id={content.sectionIds.home}
         >
+          <div className="order-0 col-span-full flex w-full -translate-y-10 flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-semibold text-[#75B6FE] sm:text-sm">
+              {content.copy.home.originStatement}
+            </p>
+            <PreferenceControls
+              copy={content.copy.preferences}
+              locale={locale}
+              onLocaleChange={setLocalePreference}
+              onThemeChange={setThemePreference}
+              theme={theme}
+            />
+          </div>
           <div className="order-2 text-center md:order-1 md:text-left">
             <p className="hero-tagline mb-2 text-sm font-bold tracking-wide">
-              {profile.tagline}
+              {content.profile.tagline}
             </p>
             <div className="mb-3 flex items-center justify-center gap-4 md:justify-start">
               <h1
-                className="text-4xl font-extrabold tracking-tight sm:text-5xl"
+                className="text-4xl font-extrabold tracking-tight sm:text-[2.5rem]"
                 id="intro-title"
               >
-                Hola, soy {profile.firstName}
+                {content.profile.displayName}
               </h1>
               <AnalyticsMark />
             </div>
             <p className="mx-auto mt-3 w-full max-w-116 text-base font-bold leading-snug text-white sm:text-lg md:mx-0">
-              {profile.headline}
+              {content.profile.headline}
             </p>
             <p className="mt-2 text-sm font-bold text-[#75B6FE] sm:text-base">
-              {profile.role}
+              {content.profile.role}
             </p>
             <p className="mx-auto mt-2 w-full max-w-116 text-xs leading-relaxed text-zinc-300 sm:text-sm md:mx-0">
-              {profile.introduction}
+              {content.profile.introduction}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <a
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#4935A8] px-5 text-sm font-bold transition-all duration-200 ease-out hover:scale-105 hover:brightness-105 hover:bg-[#5845AA] hover:shadow-[0_6px_16px_rgba(90,69,199,0.28),0_0_8px_rgba(90,69,199,0.16)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5A45C7]"
-                href={`#${sectionIds.projects}`}
+                href={`#${content.sectionIds.projects}`}
               >
-                Ver mis Proyectos
+                {content.copy.home.viewProjects}
               </a>
               <CvActionButton
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#4B84C4] px-5 text-sm font-bold text-white transition-all duration-200 ease-out hover:scale-105 hover:brightness-105 hover:bg-[#548FCB] hover:shadow-[0_6px_16px_rgba(75,132,196,0.28),0_0_8px_rgba(117,182,254,0.16)] active:scale-95"
-                cv={contactInfo.cv}
-                label="Descargar CV"
+                copy={content.copy.cvDialog}
+                cv={content.contactInfo.cv}
+                label={content.copy.downloadCv}
               />
-              <div aria-label="Redes profesionales" className="flex items-center gap-4">
+              <div
+                aria-label={content.copy.home.socialLinks}
+                className="flex items-center gap-4"
+              >
                 <a
-                  aria-label={`GitHub de ${profile.fullName}`}
+                  aria-label={`${content.copy.home.githubPrefix}${content.profile.fullName}`}
                   className="rounded-md text-white transition-all duration-200 ease-out hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(117,182,254,0.8)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE]"
-                  href={socialLinks.github.href}
+                  href={content.socialLinks.github.href}
                   rel="noreferrer"
                   target="_blank"
                 >
                   <GithubIcon />
                 </a>
                 <a
-                  aria-label={`LinkedIn de ${profile.fullName}`}
+                  aria-label={`${content.copy.home.linkedinPrefix}${content.profile.fullName}`}
                   className="rounded-md text-white transition-all duration-200 ease-out hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(117,182,254,0.8)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE]"
-                  href={socialLinks.linkedin.href}
+                  href={content.socialLinks.linkedin.href}
                   rel="noreferrer"
                   target="_blank"
                 >
@@ -129,7 +297,7 @@ export default function Home() {
 
           <div className="relative order-1 mx-auto aspect-3/4 w-44 overflow-hidden rounded-3xl bg-[#080b0c] sm:w-52 md:order-2 md:mx-0 md:w-64">
             <Image
-              alt={profile.fullName}
+              alt={content.profile.fullName}
               className="object-cover object-center"
               fill
               preload
@@ -140,10 +308,10 @@ export default function Home() {
         </section>
 
         <section
-          aria-label="Resumen profesional"
-          className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-3xl border-2 border-black bg-black md:grid-cols-4"
+          aria-label={content.copy.home.professionalSummary}
+          className="professional-highlights grid grid-cols-2 gap-0.5 overflow-hidden rounded-3xl border-2 border-black bg-black md:grid-cols-4"
         >
-          {highlights.map((highlight) => (
+          {content.highlights.map((highlight) => (
             <article
               className="flex min-h-32 flex-col justify-center bg-[#151F2F] px-5 py-6 sm:px-8"
               key={highlight.value}
@@ -157,11 +325,11 @@ export default function Home() {
             </article>
           ))}
         </section>
-        <TechnologyCarousel />
-        <ProjectsSection />
-        <JourneySection />
-        <ContactSection />
-        <SiteFooter />
+        <TechnologyCarousel content={content} />
+        <ProjectsSection content={content} />
+        <JourneySection content={content} />
+        <ContactSection content={content} />
+        <SiteFooter content={content} />
       </div>
     </main>
   );

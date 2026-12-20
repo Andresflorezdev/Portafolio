@@ -10,14 +10,14 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: profile.siteTitle,
+  title: `${profile.fullName} | Full Stack Developer`,
   description:
-    `Portafolio de ${profile.fullName}, desarrollador Full Stack en ${profile.location}.`,
+    `Portfolio of ${profile.fullName}, Full Stack Developer in ${profile.location}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="en" data-theme="dark" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         <CursorFollower />

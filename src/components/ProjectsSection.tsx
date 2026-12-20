@@ -1,10 +1,5 @@
 import { ProjectImageCarousel } from "@/components/ProjectImageCarousel";
-import {
-  moreProjects,
-  projects,
-  sectionIds,
-  socialLinks,
-} from "@/data/portfolio";
+import type { PortfolioLocaleContent } from "@/data/portfolio";
 
 function ProjectDetail({
   heading,
@@ -77,7 +72,9 @@ function ArrowUpRightIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ content }: { content: PortfolioLocaleContent }) {
+  const { copy, moreProjects, projects, sectionIds, socialLinks } = content;
+
   return (
     <section
       aria-labelledby="projects-title"
@@ -89,27 +86,26 @@ export function ProjectsSection() {
           className="text-4xl font-extrabold tracking-tight sm:text-5xl"
           id="projects-title"
         >
-          Mis <span className="text-[#5A45C7]">proyectos.</span>
+          {copy.projects.headingPrefix}{" "}
+          <span className="text-[#5A45C7]">{copy.projects.headingAccent}</span>
         </h2>
         <p className="mt-4 text-justify text-base leading-[1.15] text-zinc-300">
-          Conoce algunos de los proyectos en los que he trabajado, las
-          tecnologías que he utilizado y las soluciones que he desarrollado.
-          Cada uno representa una oportunidad para aprender, aplicar
-          conocimientos y seguir creciendo como desarrollador.
+          {copy.projects.introduction}
         </p>
       </header>
 
       {projects.map((project, index) => (
         <article
-          className={`grid items-center gap-8 md:gap-10 ${
+          className={`project-feature-card mt-8 grid items-center gap-8 rounded-3xl border border-[#75B6FE]/15 bg-[#151F2F] p-5 sm:p-8 md:gap-10 ${
             index === 1
               ? "md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
               : "md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
-          } ${index > 0 ? "mt-14" : "mt-8"}`}
+          }`}
           key={project.id}
         >
           <div className={index === 1 ? "md:order-2" : ""}>
             <ProjectImageCarousel
+              copy={copy.projectCarousel}
               images={project.images}
               projectName={project.name}
             />
@@ -124,24 +120,24 @@ export function ProjectsSection() {
             </p>
 
             <div className="mt-7 space-y-4">
-              <ProjectDetail color="violet" heading="El problema">
+              <ProjectDetail color="violet" heading={copy.projects.problem}>
                 {project.problem}
               </ProjectDetail>
-              <ProjectDetail color="sky" heading="Lo que construí">
+              <ProjectDetail color="sky" heading={copy.projects.solution}>
                 {project.solution}
               </ProjectDetail>
-              <ProjectDetail color="violet" heading="Lo más difícil">
+              <ProjectDetail color="violet" heading={copy.projects.challenge}>
                 {project.challenge}
               </ProjectDetail>
             </div>
 
             <ul
-              aria-label="Tecnologías del proyecto"
+              aria-label={copy.projects.technologies}
               className="mt-7 flex flex-wrap gap-2"
             >
               {project.technologies.map((technology) => (
                 <li
-                  className="rounded-full bg-[#151F2F] px-4 py-2 text-sm text-white"
+                  className="project-technology-tag rounded-full bg-[#223859] px-4 py-2 text-sm text-white"
                   key={technology}
                 >
                   {technology}
@@ -151,13 +147,13 @@ export function ProjectsSection() {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                aria-label={`Ver el código de ${project.name} en GitHub (abre en una pestaña nueva)`}
+                aria-label={`${copy.projects.viewCodeAriaPrefix}${project.name}${copy.projects.viewCodeAriaSuffix}`}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#4B84C4] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:scale-105 hover:brightness-105 hover:bg-[#548FCB] hover:shadow-[0_6px_16px_rgba(75,132,196,0.28),0_0_8px_rgba(117,182,254,0.16)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE]"
                 href={project.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                Ver Código
+                {copy.projects.viewCode}
                 <GithubIcon />
               </a>
             </div>
@@ -173,12 +169,12 @@ export function ProjectsSection() {
           className="text-xl font-extrabold tracking-tight sm:text-2xl"
           id="more-projects-title"
         >
-          Más proyectos en mi GitHub
+          {copy.projects.moreHeading}
         </h3>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {moreProjects.map((moreProject) => (
             <a
-              aria-label={`Ver ${moreProject.name} en GitHub (abre en una pestaña nueva)`}
+              aria-label={`${copy.projects.projectLinkAriaPrefix}${moreProject.name}${copy.projects.projectLinkAriaSuffix}`}
               className="group flex h-full cursor-pointer flex-col rounded-2xl border border-[#75B6FE]/25 bg-[#151F2F] p-5 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out hover:border-[#5A45C7]/70 hover:bg-[#19263A] hover:shadow-[0_12px_30px_rgba(90,69,199,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE] motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
               href={moreProject.url}
               key={moreProject.id}
@@ -201,7 +197,7 @@ export function ProjectsSection() {
               >
                 {moreProject.technologies.map((technology) => (
                   <li
-                    className="rounded-full bg-[#223859] px-3 py-1 text-xs text-white"
+                    className="project-technology-tag rounded-full bg-[#223859] px-3 py-1 text-xs text-white"
                     key={technology}
                   >
                     {technology}
@@ -215,14 +211,14 @@ export function ProjectsSection() {
 
       <div className="mt-8 flex justify-center">
         <a
-          aria-label="Ver más proyectos en GitHub (abre en una pestaña nueva)"
-          className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#75B6FE]/25 bg-[linear-gradient(110deg,rgba(90,69,199,0.12),rgba(21,31,47,0.96)_55%,rgba(117,182,254,0.08))] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(5,6,9,0.2)] transition-[transform,border-color,box-shadow] duration-300 hover:border-[#5A45C7]/70 hover:shadow-[0_10px_28px_rgba(90,69,199,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
+          aria-label={copy.projects.moreProjectsAria}
+          className="more-projects-link group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#75B6FE]/25 bg-[linear-gradient(110deg,rgba(90,69,199,0.12),rgba(21,31,47,0.96)_55%,rgba(117,182,254,0.08))] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(5,6,9,0.2)] transition-[transform,border-color,box-shadow] duration-300 hover:border-[#5A45C7]/70 hover:shadow-[0_10px_28px_rgba(90,69,199,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
           href={`${socialLinks.github.href}?tab=repositories`}
           rel="noreferrer"
           target="_blank"
         >
           <GithubIcon />
-          <span>Ver más proyectos en GitHub</span>
+          <span>{copy.projects.moreProjectsButton}</span>
           <ArrowUpRightIcon className="transition-[color,transform] group-hover:text-[#75B6FE] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
         </a>
       </div>
