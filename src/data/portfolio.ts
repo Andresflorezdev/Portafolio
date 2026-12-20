@@ -214,7 +214,7 @@ export const technologies: TechnologyData[] = [
   { name: "HTML", image: "html.svg" },
   { name: "IntelliJ IDEA", image: "intellij.svg" },
   { name: "Java", image: "java.svg" },
-  { name: "Next.js", image: "nextJS.png", invert: true },
+  { name: "Next.js", image: "nextJS-visible.png" },
   { name: "Node.js", image: "nodejs.svg" },
   { name: "Postman", image: "postman.png" },
   { name: "Python", image: "python.svg" },
