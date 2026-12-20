@@ -3,11 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ProjectImageData } from "@/data/portfolio";
+import type { PortfolioLocaleContent } from "@/data/portfolio";
 
 export function ProjectImageCarousel({
+  copy,
   images,
   projectName,
 }: {
+  copy: PortfolioLocaleContent["copy"]["projectCarousel"];
   images: ProjectImageData[];
   projectName: string;
 }) {
@@ -138,13 +141,13 @@ export function ProjectImageCarousel({
 
   return (
     <div
-      aria-label={`Capturas de ${projectName}`}
+      aria-label={`${copy.screenshotsPrefix}${projectName}`}
       aria-roledescription="carrusel"
       className="relative aspect-[1.15/1] w-full overflow-hidden rounded-[26px] border border-white/10 bg-[#0F0E17]"
       role="region"
     >
       <button
-        aria-label={`Ampliar ${activeImage.alt}`}
+        aria-label={`${copy.enlargePrefix}${activeImage.alt}`}
         className="absolute inset-0 z-0 cursor-zoom-in"
         onClick={() => {
           setIsZoomed(false);
@@ -167,7 +170,7 @@ export function ProjectImageCarousel({
       </button>
 
       <button
-        aria-label="Mostrar imagen anterior"
+        aria-label={copy.previous}
         className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE]"
         onClick={showPreviousImage}
         type="button"
@@ -184,7 +187,7 @@ export function ProjectImageCarousel({
       </button>
 
       <button
-        aria-label="Mostrar imagen siguiente"
+        aria-label={copy.next}
         className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE]"
         onClick={showNextImage}
         type="button"
@@ -203,7 +206,7 @@ export function ProjectImageCarousel({
       <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
         {images.map((image, index) => (
           <button
-            aria-label={`Mostrar imagen ${index + 1}`}
+            aria-label={`${copy.showImagePrefix}${index + 1}`}
             aria-pressed={activeIndex === index}
             className={`h-2.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE] ${
               activeIndex === index
@@ -219,7 +222,7 @@ export function ProjectImageCarousel({
 
       {isEnlarged && (
         <div
-          aria-label="Vista ampliada de la captura"
+          aria-label={copy.enlargedView}
           aria-modal="true"
           className="fixed inset-0 z-10000 flex items-center justify-center bg-black/90 p-4"
           onClick={(event) => {
@@ -235,7 +238,7 @@ export function ProjectImageCarousel({
         >
           <div className="relative h-[90vh] w-full max-w-6xl overflow-hidden">
             <button
-              aria-label={isZoomed ? "Reducir imagen ampliada" : "Ampliar imagen ampliada"}
+              aria-label={isZoomed ? copy.zoomOut : copy.zoomIn}
               className={`absolute inset-0 touch-none ${
                 isZoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
               }`}
@@ -272,7 +275,7 @@ export function ProjectImageCarousel({
               />
             </button>
             <button
-              aria-label="Cerrar imagen ampliada"
+              aria-label={copy.close}
               className="absolute right-0 top-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#4935A8] text-white transition-all duration-200 hover:scale-105 hover:brightness-105 hover:bg-[#5845AA] hover:shadow-[0_6px_16px_rgba(90,69,199,0.28),0_0_8px_rgba(90,69,199,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE]"
               onClick={() => {
                 setIsZoomed(false);

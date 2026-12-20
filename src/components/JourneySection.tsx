@@ -1,10 +1,5 @@
-import {
-  personalDetails,
-  profile,
-  sectionIds,
-  timeline,
-  type TimelineEntryData,
-} from "@/data/portfolio";
+import type { TimelineEntryData } from "@/data/portfolio";
+import type { PortfolioLocaleContent } from "@/data/portfolio";
 
 function TimelineEntry({ entry }: { entry: TimelineEntryData }) {
   return (
@@ -38,22 +33,25 @@ function TimelineEntry({ entry }: { entry: TimelineEntryData }) {
   );
 }
 
-export function JourneySection() {
+export function JourneySection({ content }: { content: PortfolioLocaleContent }) {
+  const { copy, personalDetails, profile, sectionIds, timeline } = content;
+
   return (
     <section
       aria-labelledby="journey-title"
-      className="mx-auto grid w-full max-w-225 gap-10 py-16 md:grid-cols-[0.85fr_1.15fr] md:gap-12"
+      className="journey-card mx-auto mt-16 grid w-full max-w-225 gap-10 rounded-4xl bg-[#151F2F] px-6 py-10 sm:mt-20 sm:px-10 sm:py-12 md:grid-cols-[0.85fr_1.15fr] md:gap-12"
       id={sectionIds.about}
     >
       <div>
         <p className="text-sm font-extrabold uppercase tracking-wide text-[#75B6FE]">
-          Mi trayectoria
+          {copy.journey.eyebrow}
         </p>
         <h2
           className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl"
           id="journey-title"
         >
-          Conoce quién <span className="text-[#5A45C7]">soy</span>
+          {copy.journey.titlePrefix}{" "}
+          <span className="text-[#5A45C7]">{copy.journey.titleAccent}</span>
         </h2>
 
         <div className="mt-12 space-y-4 text-justify text-sm leading-tight text-zinc-100 sm:text-base">
@@ -81,7 +79,7 @@ export function JourneySection() {
             className="mb-6 text-sm font-extrabold uppercase tracking-wide text-[#75B6FE]"
             id="timeline-title"
           >
-            Experiencia y educación
+            {copy.journey.timeline}
           </h3>
           <ol className="relative space-y-8 before:absolute before:bottom-4 before:left-1.75 before:top-2 before:w-0.5 before:bg-[#5A45C7] before:content-['']">
             {timeline.map((entry) => (

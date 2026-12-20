@@ -3,14 +3,21 @@
 import { useId, useRef } from "react";
 import { DownloadIcon } from "@/components/DownloadIcon";
 import type { CvResources } from "@/data/portfolio";
+import type { PortfolioLocaleContent } from "@/data/portfolio";
 
 type CvActionButtonProps = {
   className: string;
+  copy: PortfolioLocaleContent["copy"]["cvDialog"];
   cv: CvResources;
   label: string;
 };
 
-export function CvActionButton({ className, cv, label }: CvActionButtonProps) {
+export function CvActionButton({
+  className,
+  copy,
+  cv,
+  label,
+}: CvActionButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
   const titleId = `${dialogId}-title`;
@@ -54,14 +61,14 @@ export function CvActionButton({ className, cv, label }: CvActionButtonProps) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#75B6FE]">
-                Hoja de vida
+                {copy.eyebrow}
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight" id={titleId}>
-                ¿Cómo quieres verla?
+                {copy.title}
               </h2>
             </div>
             <button
-              aria-label="Cerrar ventana"
+              aria-label={copy.close}
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-zinc-300 transition-colors hover:border-[#75B6FE]/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75B6FE]"
               onClick={closeDialog}
               type="button"
@@ -81,7 +88,7 @@ export function CvActionButton({ className, cv, label }: CvActionButtonProps) {
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-zinc-300" id={descriptionId}>
-            Puedes descargar el PDF directamente o abrirlo desde Google Drive.
+            {copy.description}
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -92,7 +99,7 @@ export function CvActionButton({ className, cv, label }: CvActionButtonProps) {
               onClick={closeDialog}
             >
               <DownloadIcon />
-              Descargar PDF
+              {copy.downloadPdf}
             </a>
             <a
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#75B6FE]/40 bg-[#0F0E17] px-4 text-sm font-bold text-white transition-colors hover:border-[#75B6FE] hover:bg-[#19263A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75B6FE]"
@@ -101,7 +108,7 @@ export function CvActionButton({ className, cv, label }: CvActionButtonProps) {
               rel="noreferrer"
               target="_blank"
             >
-              Ver en Google Drive
+              {copy.openDrive}
               <svg
                 aria-hidden="true"
                 className="h-4 w-4"
